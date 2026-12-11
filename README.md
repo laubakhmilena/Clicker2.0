@@ -2,6 +2,18 @@
 
 ![Главное меню Clicker 2.0 в Chromium](docs/screenshots/start.webp)
 
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Игровой экран и улучшения](docs/screenshots/02-clicks-and-upgrades.webp)
+
+![Каталог скинов](docs/screenshots/03-skin-catalog.webp)
+
+![Каталог бустов](docs/screenshots/04-boost-catalog.webp)
+
+</details>
+
+
 ## Краткое описание
 
 Браузерный кликер о космической лаборатории. Эта реализация находится в репозитории Clicker2.0 и не заменяет другие его варианты.
