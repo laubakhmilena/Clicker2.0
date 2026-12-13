@@ -101,6 +101,18 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('body')).toHaveClass(/light_theme/);
   });
 
+  test('не покупает улучшение клика, если не хватает одной монеты', async ({ page }) => {
+    const seededPage = await seedState(page, { coins: '84', clickPower: '1', clickUpgradePrice: '85' });
+    await startGame(seededPage);
+    const upgradeButton = seededPage.locator('#btn-upgrade-click');
+    await expect(upgradeButton).toBeDisabled();
+
+    // Имитируем событие напрямую, чтобы проверить защиту в игровой логике, а не только кнопку.
+    await upgradeButton.dispatchEvent('click');
+    await expect(seededPage.locator('#score')).toHaveText('84');
+    await expect(seededPage.locator('#click-power-val')).toHaveText('1');
+  });
+
   test('buys a click upgrade at the boundary value', async ({ page }) => {
     const seededPage = await seedState(page, { coins: '85', clickPower: '1', clickUpgradePrice: '85' });
     await startGame(seededPage);
