@@ -30,7 +30,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await resetState(page);
   });
 
-  test('loads the main menu and works without Yandex SDK', async ({ page }) => {
+  test('открывает меню без Яндекс SDK', async ({ page }) => {
     await expect(page).toHaveTitle('Robo Clicker');
     await expect(page.locator('.main-title')).toContainText('Robo Clicker');
     await expect(page.locator('#start-btn')).toBeVisible();
@@ -40,7 +40,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#btn-auto-bot')).toBeDisabled();
   });
 
-  test('opens and closes About and Settings', async ({ page }) => {
+  test('открывает и закрывает окна «Об игре» и «Настройки»', async ({ page }) => {
     await page.locator('#about-btn').click();
     await expect(page.locator('#about-modal')).toBeVisible();
     await page.locator('#close-about').click();
@@ -52,13 +52,13 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#settings')).toBeHidden();
   });
 
-  test('starts a new game', async ({ page }) => {
+  test('начинает новую игру', async ({ page }) => {
     await startGame(page);
     await expect(page.locator('#click-object')).toBeVisible();
     await expect(page.locator('.shop-panel')).toBeVisible();
   });
 
-  test('increments score and statistics after a click', async ({ page }) => {
+  test('прибавляет монету и обновляет статистику после клика', async ({ page }) => {
     await startGame(page);
     await page.locator('#click-object').click();
     await expect(page.locator('#score')).toHaveText('1');
@@ -67,7 +67,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#stats-total-clicks')).toHaveText('1');
   });
 
-  test('reaches level 1 after 150 clicks', async ({ page }) => {
+  test('переходит на первый уровень после 150 кликов', async ({ page }) => {
     await startGame(page);
     await page.locator('#click-object').evaluate((element) => {
       for (let i = 0; i < 150; i += 1) {
@@ -84,7 +84,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#level-bar')).toHaveAttribute('aria-valuenow', '0');
   });
 
-  test('switches interface language in the current session', async ({ page }) => {
+  test('меняет язык в текущем сеансе', async ({ page }) => {
     await page.locator('#settings-btn').click();
     await page.locator('#language-select').selectOption('en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -93,7 +93,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#start-btn')).toHaveText('Начать игру');
   });
 
-  test('applies and persists the light theme', async ({ page }) => {
+  test('сохраняет выбранную светлую тему', async ({ page }) => {
     await page.locator('#settings-btn').click();
     await page.locator('.theme-select').selectOption('light');
     await expect(page.locator('body')).toHaveClass(/light_theme/);
@@ -113,7 +113,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(seededPage.locator('#click-power-val')).toHaveText('1');
   });
 
-  test('buys a click upgrade at the boundary value', async ({ page }) => {
+  test('покупает улучшение, когда монет хватает ровно на цену', async ({ page }) => {
     const seededPage = await seedState(page, { coins: '85', clickPower: '1', clickUpgradePrice: '85' });
     await startGame(seededPage);
     await expect(seededPage.locator('#btn-upgrade-click')).toBeEnabled();
@@ -122,7 +122,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(seededPage.locator('#click-power-val')).toHaveText('2');
   });
 
-  test('buys a robot and receives automatic income', async ({ page }) => {
+  test('покупает робота и получает доход без дополнительных кликов', async ({ page }) => {
     const seededPage = await seedState(page, { coins: '200', robotPrice: '200', robotCount: '0', robotIncomePerSecond: '0' });
     await startGame(seededPage);
     await seededPage.locator('#btn-auto-bot').click();
@@ -130,7 +130,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect.poll(async () => Number(await seededPage.locator('#score').innerText()), { timeout: 2500 }).toBeGreaterThanOrEqual(1);
   });
 
-  test('buys and equips a skin', async ({ page }) => {
+  test('покупает и применяет скин', async ({ page }) => {
     const seededPage = await seedState(page, { coins: '800', skinsOwned: '[1]', skinSelected: '1' });
     await startGame(seededPage);
     await seededPage.locator('#btn-skins').click();
@@ -140,7 +140,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(seededPage.locator('#click-object')).toHaveText('🔧');
   });
 
-  test('buys a temporary boost and shows it as active', async ({ page }) => {
+  test('покупает временный буст и показывает его среди активных', async ({ page }) => {
     const seededPage = await seedState(page, { coins: '300' });
     await startGame(seededPage);
     await seededPage.locator('#btn-boosts').click();
@@ -150,7 +150,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(seededPage.locator('[data-boost-id="neon_overdrive"]')).toBeDisabled();
   });
 
-  test('opens achievements and renders achievement series', async ({ page }) => {
+  test('показывает группы достижений', async ({ page }) => {
     await startGame(page);
     await page.locator('#btn-achievements').click({ force: true });
     await expect(page.locator('#achievements-modal')).toBeVisible();
@@ -158,7 +158,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#achievements-summary')).toContainText(/Завершено серий|Series completed/);
   });
 
-  test('preserves score after reload', async ({ page }) => {
+  test('сохраняет баланс после перезагрузки', async ({ page }) => {
     await startGame(page);
     await page.locator('#click-object').click();
     await expect(page.locator('#score')).toHaveText('1');
@@ -166,7 +166,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#score')).toHaveText('1');
   });
 
-  test('returns to the menu without losing score', async ({ page }) => {
+  test('возвращается в меню без потери монет', async ({ page }) => {
     await startGame(page);
     await page.locator('#click-object').click();
     await page.locator('#back-menu-btn').click();
@@ -175,7 +175,7 @@ test.describe('Robo Clicker smoke and regression', () => {
     await expect(page.locator('#score')).toHaveText('1');
   });
 
-  test('does not create horizontal page overflow', async ({ page }) => {
+  test('не создаёт горизонтальную прокрутку', async ({ page }) => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBeFalsy();
   });
