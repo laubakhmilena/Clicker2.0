@@ -14,11 +14,13 @@
 </details>
 
 
+## Быстрые ссылки
+
+[Запуск](#запуск) · [Проверки](Clicker2.0/QA-portfolio/README.md) · [Все сборки](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena#readme)
+
 ## Работа над проектом
 
 Интерфейс работает на HTML и CSS, начисление монет, покупки и сохранение прогресса — на JS. Вручную проверяла начисление монет, покупку улучшений и восстановление прогресса после перезагрузки.
-
-[Все публичные версии и сборка с обновлённым дизайном](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md).
 
 ## Краткое описание
 
